@@ -761,20 +761,30 @@ Summary: 12 PDFs, <span class="a">12 would be renamed</span>
     count.textContent = n + " of " + rows.length + " renamed";
     state.textContent = n === rows.length ? "all renamed ✓" : "renaming…";
   }
+  // The demo loops: rename all six, hold, then start over. It pauses while it is scrolled
+  // out of view or the tab is in the background, and does not loop with reduced motion.
+  var HOLD = 3200, visible = true, waiting = false;
   function play() {
-    timers.forEach(clearTimeout); timers = [];
+    timers.forEach(clearTimeout); timers = []; waiting = false;
     rows.forEach(function (r) { r.classList.remove("done"); });
     state.textContent = "watching…"; count.textContent = "0 of " + rows.length + " renamed";
     if (reduce) { rows.forEach(function (r) { r.classList.add("done"); }); setDone(rows.length); return; }
     rows.forEach(function (r, i) {
       timers.push(setTimeout(function () { r.classList.add("done"); setDone(i + 1); }, 900 + i * 750));
     });
+    timers.push(setTimeout(again, 900 + rows.length * 750 + HOLD));
   }
+  function again() {
+    if (visible && !document.hidden) play(); else waiting = true;
+  }
+  function resume() { if (waiting && visible && !document.hidden) play(); }
   document.getElementById("replay").addEventListener("click", play);
+  document.addEventListener("visibilitychange", resume);
   if ("IntersectionObserver" in window) {
-    var seen = false;
-    new IntersectionObserver(function (es, o) {
-      if (es[0].isIntersecting && !seen) { seen = true; play(); o.disconnect(); }
+    var started = false;
+    new IntersectionObserver(function (es) {
+      visible = es[0].isIntersecting;
+      if (visible && !started) { started = true; play(); } else resume();
     }, { threshold: .4 }).observe(list);
   } else { play(); }
 
