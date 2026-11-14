@@ -3,18 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PaperNym: rename research papers automatically</title>
-<meta name="description" content="PaperNym watches your Downloads and names every research paper PDF from its real publication metadata: 2025_Smith_Deep_learning_for_crash_severity.pdf instead of 1-s2.0-S0001457525001344-main.pdf. Free and open source for Windows, Ubuntu and macOS.">
+<title>PaperNym – Automatically rename research paper PDFs</title>
+<meta name="description" content="Free, open-source app that renames research paper PDFs from their DOI or arXiv metadata, like 2025_Smith_Deep_learning.pdf. For Windows, Ubuntu and macOS.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Xatta-Trone">
+<meta name="keywords" content="rename PDF, research papers, academic PDF renamer, DOI, arXiv, Crossref, reference manager, file naming, PhD tools">
+<link rel="canonical" href="https://papernym.vercel.app/">
 <meta name="theme-color" content="#0B5563">
+<meta name="color-scheme" content="light dark">
 <script>document.documentElement.classList.add("js");</script>
+
+<!-- Icons and install -->
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<!-- Social previews (Open Graph: Facebook, LinkedIn, Slack, WhatsApp, Discord) -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="PaperNym: stop renaming papers by hand">
-<meta property="og:description" content="Names every research paper PDF from its real publication metadata, the moment it lands. Free and open source.">
-<meta property="og:image" content="/assets/og.png">
+<meta property="og:site_name" content="PaperNym">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://papernym.vercel.app/">
+<meta property="og:title" content="PaperNym – Stop renaming papers by hand">
+<meta property="og:description" content="Names every research paper PDF from its real publication metadata, the moment it lands. Free and open source for Windows, Ubuntu and macOS.">
+<meta property="og:image" content="https://papernym.vercel.app/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PaperNym renames 1-s2.0-S0001457525001344-main.pdf to 2025_Islam_Evaluating_crash_risk_factors_of_farm_equipment.pdf">
+
+<!-- Social previews (X / Twitter) -->
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PaperNym – Stop renaming papers by hand">
+<meta name="twitter:description" content="Names every research paper PDF from its real publication metadata, the moment it lands. Free and open source.">
+<meta name="twitter:image" content="https://papernym.vercel.app/assets/og.png">
+<meta name="twitter:image:alt" content="PaperNym renames a publisher's PDF file name to year, author and title">
+
+<!-- Structured data: the app, and the FAQ on this page -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://papernym.vercel.app/#app",
+      "name": "PaperNym",
+      "alternateName": "papernym",
+      "description": "Watches your folders and renames research paper PDFs from their DOI or arXiv metadata, verified against the PDF's own text. Tray app and command line.",
+      "url": "https://papernym.vercel.app/",
+      "image": "https://papernym.vercel.app/assets/icon-1024.png",
+      "screenshot": "https://papernym.vercel.app/assets/og.png",
+      "applicationCategory": "UtilitiesApplication",
+      "applicationSubCategory": "File renaming for researchers",
+      "operatingSystem": "Windows 10, Windows 11, Ubuntu 22.04 or newer, Debian 12 or newer, macOS",
+      "softwareVersion": "0.1.4",
+      "downloadUrl": "https://github.com/Xatta-Trone/PaperNym/releases/latest",
+      "installUrl": "https://pypi.org/project/papernym/",
+      "softwareHelp": "https://github.com/Xatta-Trone/PaperNym#readme",
+      "releaseNotes": "https://github.com/Xatta-Trone/PaperNym/blob/main/CHANGELOG.md",
+      "license": "https://opensource.org/licenses/MIT",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Renames new PDFs in watched folders automatically",
+        "Metadata from Crossref, doi.org, OpenAlex, Semantic Scholar and arXiv, verified against the PDF",
+        "15 name formats or a custom template",
+        "Undo any rename",
+        "Works offline",
+        "Tray app and command line"
+      ],
+      "author": { "@type": "Person", "name": "Xatta-Trone", "url": "https://github.com/Xatta-Trone" },
+      "sameAs": ["https://github.com/Xatta-Trone/PaperNym", "https://pypi.org/project/papernym/"]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://papernym.vercel.app/#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "Is PaperNym really free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. PaperNym is open source under the MIT licence, with no account, no subscription and no ads." } },
+        { "@type": "Question", "name": "Does PaperNym upload my PDFs?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Only the DOI or arXiv ID found in a PDF (and, if you allow it, the paper title) is sent to look up the metadata. File contents and file names never leave your computer." } },
+        { "@type": "Question", "name": "What if PaperNym gets a name wrong?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It skips a file rather than guess: every result is checked against the PDF's own text. You can undo any rename from History, and a file you rename by hand is left alone from then on." } },
+        { "@type": "Question", "name": "Does PaperNym work with Zotero or Mendeley?",
+          "acceptedAnswer": { "@type": "Answer", "text": "PaperNym only renames files in the folders you choose, so it works alongside any reference manager. Point it at your Downloads, not at a folder your reference manager manages itself. There is a Zotero-style name format." } },
+        { "@type": "Question", "name": "Which papers does PaperNym recognise?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Anything with a DOI or an arXiv ID, which covers most journal articles, conference papers and preprints. Papers without either can be found by title search. Invoices, slides and other non-papers are skipped." } },
+        { "@type": "Question", "name": "Can PaperNym rename papers I already have?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Preview the names for any folder with a dry run (papernym scan FOLDER --dry-run, or Preview in the app), then apply it." } },
+        { "@type": "Question", "name": "Does PaperNym work offline?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Without a connection, papers are named from the PDF alone and marked _CHECK, and corrected automatically once the services can be reached again." } }
+      ]
+    }
+  ]
+}
+</script>
 <style>
   :root {
     --teal-950: #052a32;

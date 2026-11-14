@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PaperNym social preview</title>
+<!-- Source of website/assets/og.png (1200x630). Render with:
+     chrome --headless --screenshot=og.png --window-size=1200,630 --hide-scrollbars papernym-og.html -->
+<style>
+  :root { --teal-900: #062f38; --teal-700: #0B5563; --amber: #FFB020; --ink: #0f2a30; --muted: #6b7f84; --line: #dde6e7; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    font-family: "Segoe UI", system-ui, sans-serif; color: #fff; padding: 56px 72px;
+    background:
+      radial-gradient(760px 520px at 100% 0%, rgba(255,176,32,.30), transparent 60%),
+      linear-gradient(160deg, #0d6470 0%, #0a4a56 45%, var(--teal-900) 100%);
+  }
+  header { display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 18px; }
+  .brand img { width: 64px; height: 64px; }
+  .brand b { display: block; font-size: 38px; font-weight: 700; letter-spacing: -.5px; line-height: 1; }
+  .brand span { font-size: 17px; opacity: .8; }
+  .pill { background: var(--amber); color: var(--teal-900); font-weight: 700; font-size: 18px; padding: 10px 20px; border-radius: 999px; }
+  h1 { font-size: 72px; line-height: 1.04; font-weight: 800; letter-spacing: -1.6px; margin-top: 44px; }
+  h1 em { font-style: normal; color: var(--amber); }
+  .card { margin-top: 48px; background: #f5f8f8; color: var(--ink); border-radius: 18px; padding: 18px 26px;
+          box-shadow: 0 18px 40px rgba(0,0,0,.28); font-family: "Cascadia Mono", Consolas, monospace; }
+  .card .old { font-size: 19px; color: var(--muted); }
+  .card .new { font-size: 21px; font-weight: 700; margin-top: 6px; display: flex; gap: 12px; align-items: center; }
+  .card .new i { font-style: normal; color: var(--amber); font-size: 24px; }
+  .card .y { color: var(--teal-700); }
+  footer { position: absolute; left: 72px; right: 72px; bottom: 34px; display: flex; justify-content: space-between;
+           font-size: 20px; opacity: .9; }
+  footer code { font-family: "Cascadia Mono", Consolas, monospace; color: var(--amber); font-weight: 700; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="../assets/papernym-icon.svg" alt=""><div><b>PaperNym</b><span>PAY-per-nim · for researchers</span></div></div>
+    <div class="pill">Free &amp; open source</div>
+  </header>
+  <h1>Stop renaming papers<br>by <em>hand.</em></h1>
+  <div class="card">
+    <div class="old">1-s2.0-S0001457525001344-main.pdf</div>
+    <div class="new"><i>→</i><span><span class="y">2025</span>_Islam_Evaluating_crash_risk_factors_of_farm_equipment.pdf</span></div>
+  </div>
+  <footer><span>Windows · Ubuntu · macOS</span><code>pip install papernym</code></footer>
+</body>
+</html>

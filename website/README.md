@@ -26,6 +26,21 @@ fails, the buttons fall back to the latest-release page.
 Open `index.html` in a browser, or run `python -m http.server -d website 8000` from the
 repository root and visit http://localhost:8000.
 
-After the site has a domain, change the `og:image` link in `index.html` to the full URL
-(for example `https://papernym.vercel.app/assets/og.png`); some sites that show link
-previews need an absolute address.
+## SEO and link previews
+
+`index.html` has a title and description, a canonical URL, Open Graph and X/Twitter tags
+with a 1200x630 preview image (`assets/og.png`, made from `marketing/papernym-og.html`),
+and JSON-LD structured data for the app (`SoftwareApplication`) and the FAQ (`FAQPage`).
+`sitemap.xml`, `robots.txt` and `site.webmanifest` sit next to it.
+
+These need the site's full address, which is set to `https://papernym.vercel.app`. If
+Vercel gives you a different address, or you add your own domain, replace it everywhere
+(run from the repository root, with your address in place of the example):
+
+```bash
+grep -rl "https://papernym.vercel.app" website | xargs sed -i "s#https://papernym.vercel.app#https://papernym.example.org#g"
+```
+
+After deploying, check the previews with https://www.opengraph.xyz and the structured data
+with https://search.google.com/test/rich-results, then submit `sitemap.xml` in Google
+Search Console.

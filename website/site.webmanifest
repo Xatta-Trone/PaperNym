@@ -1,0 +1,14 @@
+{
+  "name": "PaperNym",
+  "short_name": "PaperNym",
+  "description": "Automatically rename research paper PDFs from their publication metadata.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#062f38",
+  "theme_color": "#0B5563",
+  "icons": [
+    { "src": "/assets/icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/assets/icon-1024.png", "sizes": "1024x1024", "type": "image/png" }
+  ]
+}
